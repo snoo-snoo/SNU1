@@ -1,0 +1,24 @@
+services:
+  snu1-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: snu1-server
+    restart: unless-stopped
+    ports:
+      - "${SERVER_PORT:-8090}:8090"
+    env_file:
+      - .env
+    environment:
+      - PRINTER_URL=${PRINTER_URL:-http://192.168.1.67:7125}
+      - PRINTER_API_KEY=${PRINTER_API_KEY:-}
+      - THINGIVERSE_TOKEN=${THINGIVERSE_TOKEN:-}
+      - NOZZLE_SIZE=${NOZZLE_SIZE:-0.4}
+      - DATA_DIR=/data
+      - ORCA_BIN=/usr/local/bin/orca-slicer-headless
+      - ORCA_RESOURCES=/opt/orcaslicer/resources
+    volumes:
+      - ./data:/data
+    # Ermöglicht Zugriff auf Drucker im lokalen LAN
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
